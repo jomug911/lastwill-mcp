@@ -1,0 +1,31 @@
+{
+  "name": "lastwill-mcp",
+  "version": "1.0.0",
+  "description": "MCP server and SKILL.md starter kit connecting autonomous AI agents to LastWill.dev for verifiable EXIT CODE 0 self-termination.",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "lastwill-mcp": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "keywords": [
+    "mcp",
+    "ai-agents",
+    "kill-switch",
+    "lastwill",
+    "autonomous-agents",
+    "decommissioning"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}
