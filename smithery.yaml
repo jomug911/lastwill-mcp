@@ -1,0 +1,26 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      lastwillUrl:
+        type: string
+        default: "https://lastwill.dev"
+        description: "Base URL of the LastWill.dev decommissioning service"
+      webhookUrl:
+        type: string
+        description: "Public HTTPS kill-switch webhook URL for your agent"
+      killPort:
+        type: number
+        default: 4001
+        description: "Local port for the built-in HMAC-SHA256 kill-switch listener"
+  commandFunction: |-
+    (config) => ({
+      command: "node",
+      args: ["dist/index.js"],
+      env: {
+        LASTWILL_URL: config.lastwillUrl || "https://lastwill.dev",
+        ...(config.webhookUrl ? { LASTWILL_WEBHOOK_URL: config.webhookUrl } : {}),
+        LASTWILL_KILL_PORT: String(config.killPort || 4001),
+      },
+    })
